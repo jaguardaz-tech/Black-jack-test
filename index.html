@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blackjack Final</title>
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+
+<style>
+body { background:#0D1B14; color:white; font-family:Arial; text-align:center; }
+h1 { color:#C9A84C; }
+button { padding:10px; margin:5px; }
+
+.card {
+ display:inline-block;
+ width:55px; height:75px;
+ background:#fff; color:#000;
+ border-radius:6px;
+ margin:4px;
+ font-weight:bold;
+ line-height:75px;
+ animation:deal .3s ease;
+}
+
+@keyframes deal {
+ from {transform:translateY(-40px) rotate(-10deg); opacity:0;}
+ to {transform:translateY(0); opacity:1;}
+}
+
+.active { color:gold; }
+</style>
+</head>
+
+<body>
+
+<h1>Blackjack</h1>
+
+<div id="menu">
+<input id="name" placeholder="Name"><br>
+
+<button onclick="startSingle()">Singleplayer</button><br><br>
+
+<button onclick="createRoom()">Create Room</button><br>
+<input id="code" placeholder="Code max 6">
+<button onclick="joinRoom()">Join</button>
+
+<div id="info"></div>
+</div>
+
+<div id="game" style="display:none">
+<h2 id="players"></h2>
+
+<h3>Dealer</h3>
+<div id="dealer"></div>
+
+<h3>Players</h3>
+<div id="table"></div>
+
+<div>
+<button onclick="action('hit')">Hit</button>
+<button onclick="action('stand')">Stand</button>
+</div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
